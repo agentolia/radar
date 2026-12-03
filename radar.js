@@ -152,8 +152,8 @@ export async function run({
       .filter((it) => it.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 20)
-      .map(({ full_name, html_url, stargazers_count, open_issues_count, pushed_at, score }) =>
-        ({ full_name, html_url, stargazers_count, open_issues_count, pushed_at, score }));
+      .map(({ full_name, html_url, description, stargazers_count, open_issues_count, pushed_at, score }) =>
+        ({ full_name, html_url, description, stargazers_count, open_issues_count, pushed_at, score }));
     log(`Günlük: ${Object.keys(state.watch).length} proje tabloya yazıldı, ${state.abandoned.length} terk adayı.`);
   }
 

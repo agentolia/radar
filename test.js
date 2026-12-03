@@ -5,7 +5,7 @@ import { mkdtemp, readFile, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { run } from "./radar.js";
-import { abandonScore, pushHist, delta, spikes, suspicious, TIME } from "./lib/detect.js";
+import { abandonScore, pushHist, delta, spikes, suspicious, movedElsewhere, TIME } from "./lib/detect.js";
 import { isoWeek } from "./lib/report.js";
 
 const T0 = Date.parse("2026-12-01T10:00:00Z");
@@ -55,6 +55,11 @@ await test("yardımcılar: geçmiş, fark, hafta, terk puanı", async () => {
   const now = Date.parse("2026-12-03T00:00:00Z");
   assert.equal(abandonScore({ pushed_at: "2026-11-01T00:00:00Z", stargazers_count: 9000, open_issues_count: 300 }, now), 0);
   assert.ok(abandonScore({ pushed_at: "2024-01-01T00:00:00Z", stargazers_count: 9000, open_issues_count: 300 }, now) > 0);
+  // Taşınmış projeler terk edilmiş sayılmaz.
+  assert.ok(movedElsewhere("This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core"));
+  assert.ok(movedElsewhere("This project has moved to a new organization"));
+  assert.ok(!movedElsewhere("A fast JSON parser that moves data efficiently"));
+  assert.equal(abandonScore({ pushed_at: "2024-01-01T00:00:00Z", stargazers_count: 200000, open_issues_count: 300, description: "For Vue 3, go to https://github.com/vuejs/core" }, now), 0);
 });
 
 await test("süzgeç: ilk görüşte ve şüpheli yıldızda uyarı yok", async () => {
