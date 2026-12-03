@@ -1,0 +1,11 @@
+{
+  "name": "agentolia-radar",
+  "private": true,
+  "type": "module",
+  "description": "GitHub'da yükselenleri, kapananları ve terk edilenleri izleyen radar",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node test.js",
+    "radar": "node radar.js"
+  }
+}

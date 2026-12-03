@@ -1,0 +1,81 @@
+name: Radar
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour; daily job 03:17 UTC, weekly report Monday 05:17 UTC
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "auto | saatlik | gunluk | haftalik"
+        default: "auto"
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Hourly history lives in the Actions cache, not in git.
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .durum
+          key: radar-durum-${{ github.run_id }}
+          restore-keys: radar-durum-
+
+      - name: Tests
+        run: node test.js
+
+      - name: Run radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RADAR_ISSUES: "1"
+          RADAR_SITE: _site
+        run: node radar.js "${{ github.event.inputs.mod || 'auto' }}"
+
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .durum
+          key: radar-durum-${{ github.run_id }}
+
+      - name: Commit daily tables, events and reports
+        run: |
+          git config user.name "agentolia-radar"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for d in veri raporlar; do [ -d "$d" ] && git add "$d"; done
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -m "radar: $(date -u +%Y-%m-%d) measurement"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+        continue-on-error: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
