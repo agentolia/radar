@@ -58,6 +58,15 @@ jobs:
           path: .durum
           key: radar-durum-${{ github.run_id }}
 
+      - name: Summary
+        run: |
+          node -e '
+          const d=require("./_site/data.json");
+          console.log("generated", d.generated_at, "watched", d.watched);
+          for (const x of (d.rising||[]).slice(0,15)) console.log("R", x.name, x.stars, x.gained_24h, x.gained_7d, x.forks, x.language);
+          for (const x of (d.unusual||[]).slice(0,10)) console.log("U", x.name, x.stars, x.gained_24h, x.forks);
+          '
+
       - name: Commit daily tables, events and reports
         run: |
           git config user.name "agentolia-radar"
