@@ -47,7 +47,7 @@ jobs:
       - name: Run radar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RADAR_ISSUES: "1"
+          RADAR_ISSUES: "0"
           RADAR_SITE: _site
         run: node radar.js "${{ github.event.inputs.mod || 'auto' }}"
 
