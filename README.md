@@ -1,5 +1,9 @@
 # Radar
 
+> **Stopped on 6 December 2026.** The hourly job is disabled; the page shows the last measurement. Code stays available under its license.
+>
+> **6 Aralık 2026'da durduruldu.** Saatlik ölçüm kapatıldı; sayfa son ölçümü gösteriyor.
+
 **What is actually rising on GitHub?** An independent list that measures new, fast-growing repositories every hour and keeps repos with an unusual star-to-fork ratio separate.
 
 **Live page:** https://agentolia.github.io/radar/ · [data.json](https://agentolia.github.io/radar/data.json) · [RSS](https://agentolia.github.io/radar/feed.xml) · [llms.txt](https://agentolia.github.io/radar/llms.txt)
