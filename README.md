@@ -7,7 +7,7 @@
 ## What it watches
 
 - **Rising:** repos created in the last 7 days with 30+ stars, and in the last 30 days with 200+ stars. Ranked by 24-hour gain.
-- **Unusual stars:** forks below max(3, 1% of stars). A rough signal of bought or bot stars. It is **not** a verdict about a project or its authors.
+- **Unusual stars:** forks below max(3, 2% of stars), or below 5% when the name or description promises something free, cracked or unreleased. A rough signal of bought or bot stars. It is **not** a verdict about a project or its authors.
 - **Changes:** archived, relicensed, renamed or vanished repos.
 - **Abandoned but wanted:** 2,000+ stars, not archived, no code pushed for a year.
 

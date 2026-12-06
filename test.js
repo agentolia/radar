@@ -69,6 +69,11 @@ await test("süzgeç: ilk görüşte ve şüpheli yıldızda uyarı yok", async 
   assert.equal(spikes({ repo: baby, hist: [[now - TIME.DAY, 4000], [now, 5000]], firstSeen: now - TIME.DAY }, now)[0].kind, "yeni_dogan");
   const fake = { ...baby, forks: 2 };
   assert.ok(suspicious(fake));
+  // Yem adı: %3 çatal normalde geçer, "free ... api" adıyla olağan dışı sayılır.
+  assert.ok(!suspicious({ name: "a/normal-tool", description: "", stars: 1000, forks: 30 }));
+  assert.ok(suspicious({ name: "x/mit-institute-free-ai-api", description: "", stars: 1000, forks: 30 }));
+  assert.ok(suspicious({ name: "y/Gta6-port", description: "", stars: 320, forks: 10 }));
+  assert.ok(!suspicious({ name: "erkamyaman/rust-anything", description: "Port any app to Rust", stars: 14131, forks: 1192 }));
   assert.deepEqual(spikes({ repo: fake, hist: [[now - TIME.DAY, 4000], [now, 5000]], firstSeen: now - TIME.DAY }, now), []);
 });
 
